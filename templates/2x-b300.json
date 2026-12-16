@@ -1,0 +1,18 @@
+{
+  "name": "DeepSeek V4.1 Flash 1214 vLLM - 2x B300 576GB",
+  "imageName": "vllm/vllm-openai:v0.35.0",
+  "containerDiskInGb": 1000,
+  "ports": ["8000/http"],
+  "env": {
+    "VLLM_ENGINE_READY_TIMEOUT_S": "3600",
+    "VLLM_USE_RUST_FRONTEND": "1"
+  },
+  "dockerEntrypoint": ["sh", "-c"],
+  "dockerStartCmd": [
+    "echo \"NOTE: this server is open. Anyone with the pod URL can use it. Needs 2x B300 (576GB). First start downloads ~476 GiB and takes about 25 minutes before it answers.\" >&2; exec vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1214 --host 0.0.0.0 --port 8000 --max-model-len 1048576 --tokenizer-mode deepseek_v41 --tensor-parallel-size 2 --attention-config '{\"backend\":\"FLASHINFER_MLA_SPARSE_DSV41\",\"indexer_kv_dtype\":\"mxfp4\",\"indexer_sparse_logits\":true}' --kv-cache-dtype fp8 --max-num-seqs 128 --engram-config '{\"cpu_offload\":true}' --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --mm-encoder-tp-mode data"
+  ],
+  "startJupyter": false,
+  "startSsh": false,
+  "isPublic": true,
+  "_published_template_id": "u4anjr97fk"
+}
