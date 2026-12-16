@@ -20,18 +20,6 @@
       "results": "results/2x-b300-vllm.json",
       "context_tokens": 1048576,
       "weights_gib": 270
-    },
-    {
-      "gpu": "H200 SXM",
-      "vram": "141GB",
-      "count": 4,
-      "price": "$21.16/hr",
-      "engine": "vLLM v0.35.0, TP4, Engram CPU offload",
-      "note": "vLLM, FP8 dense + FP4 experts, 1,048,576 context verified",
-      "template": "mzv0tw3viu",
-      "results": "results/4x-h200-sxm-vllm.json",
-      "context_tokens": 1048576,
-      "weights_gib": 270
     }
   ]
 }
